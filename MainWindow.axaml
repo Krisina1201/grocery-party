@@ -1,0 +1,27 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+        x:Class="HappyCucucmber.MainWindow"
+	    Height="300"
+		Width="300"
+		Icon="icon.ico"
+		WindowStartupLocation="CenterScreen"
+        Title="Аторизация">
+	<DockPanel DockPanel.Dock="Top" Background="#ece5cb">
+		<StackPanel Orientation="Vertical" HorizontalAlignment="Stretch" VerticalAlignment="Center">
+			<TextBlock Text="Добро пожаловать!" HorizontalAlignment="Center" FontSize="16" FontWeight="DemiBold" Foreground="#945500"/>
+			
+			<TextBox Watermark="Введите логин" x:Name="LoginBox" Margin="5"/>
+			<TextBox Watermark="Введите пароль" x:Name="PasswordBox" Margin="5"/>
+
+			<StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+				<Button Content="Вход" Click="Button_Click" Background="#945500"
+						HorizontalContentAlignment="Center" Margin="5"/>
+				<Button Content="Просмотр без авторизации" Margin="5" Background="#945500" Click="Button_Click_1" HorizontalContentAlignment="Center"/>
+			</StackPanel>
+			
+		</StackPanel>
+	</DockPanel>
+</Window>

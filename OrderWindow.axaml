@@ -1,0 +1,53 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+        x:Class="HappyCucucmber.OrderWindow"
+		x:CompileBindings="False"
+        Title="Оформление заказа">
+	
+	<Grid RowDefinitions="Auto, *, Auto">
+		<ListBox x:Name="OrderList" Grid.Row="1" Background="#ece5cb">
+			
+			<ListBox.ItemTemplate>
+				<DataTemplate>
+					<Border Margin="7" Padding="15" BorderThickness="1" BorderBrush="#945500" Background="#fcd6bf" >
+						<Grid ColumnDefinitions="Auto,*,Auto" >
+							<Image Grid.Column="0" Width="100"  Height="130" Source="{Binding ImagePath}"/>
+							<Border Margin="7" Padding="15" Grid.Column="1" BorderThickness="1" BorderBrush="#945500">
+								<StackPanel Margin="5" Orientation="Vertical" >
+									<TextBlock FontSize="18" FontWeight="DemiBold" Text="{Binding ProductName}"/>
+									<TextBlock FontSize="18" Text="{Binding ProductDescription}"/>
+									<TextBlock FontSize="18" Text="{Binding ProductManufacturer}"/>
+									<TextBlock FontSize="18" Text="{Binding ProductCost, StringFormat=Без скидки: \{0\}}"/>
+									<TextBlock FontSize="18" Text="{Binding FinalCost, StringFormat=Со скидкой: \{0\}}"/>
+									<Button Content="Удалить" Background="Red" Click="Button_Click"/>
+								</StackPanel>
+
+								
+							</Border>
+							<Border Margin="7" Padding="15" Grid.Column="2" BorderThickness="1" BorderBrush="#945500">
+								<StackPanel Margin="5" Orientation="Vertical" VerticalAlignment="Center" >
+									<TextBlock FontSize="18" Text="{Binding ProductSale, StringFormat=Скидка: \{0\}%}"/>
+								</StackPanel>
+							</Border>
+
+						</Grid>
+					</Border>
+				</DataTemplate>
+			</ListBox.ItemTemplate>
+		</ListBox>
+
+		<StackPanel Grid.Row="2" Orientation="Horizontal" Margin="5">
+			<StackPanel Orientation="Vertical">
+				<TextBlock x:Name="SaleBlock"/>
+				<TextBlock x:Name="CostBlock"/>	
+			</StackPanel>
+			
+			<Button Content="Оформить заказ" Background="Green" Margin="5" Click="Button_Click_1"/>
+			
+		</StackPanel>
+		
+	</Grid>
+</Window>
